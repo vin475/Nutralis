@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Nutralis — Alimentação com restrição</title>
+    <meta name="description"
+        content="Nutralis: soluções alimentares para restrições e dietas especiais. Receitas, produtos e consultoria nutricional." />
+    <link rel="icon" href="data:;base64,iVBORw0KGgo=" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #F7FBF9;
+            --card: #FFFFFF;
+            --accent: #2D9C73;
+            /* verde principal */
+            --muted: #6B7280;
+            --glass: rgba(255, 255, 255, 0.6);
+            --radius: 16px;
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html,
+        body {
+            height: 100%;
+            margin: 0;
+            background: linear-gradient(180deg, var(--bg), #eef7ef);
+            color: #0f172a
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 28px
+        }
+
+        /* Header */
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 0
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px
+        }
+
+        .logo {
+            width: 56px;
+            height: 56px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--accent), #60c38a);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 20px
+        }
+
+        nav a {
+            margin-left: 16px;
+            color: var(--muted);
+            text-decoration: none;
+            font-weight: 600
+        }
+
+        .cta {
+            background: var(--accent);
+            color: white;
+            padding: 10px 16px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 700
+        }
+
+        /* Hero */
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 420px;
+            gap: 32px;
+            align-items: center;
+            margin-top: 28px
+        }
+
+        .hero h1 {
+            font-size: 38px;
+            margin: 0 0 12px
+        }
+
+        .hero p {
+            color: var(--muted);
+            line-height: 1.5;
+            margin: 0 0 18px
+        }
+
+        .hero .actions {
+            display: flex;
+            gap: 12px
+        }
+
+        .card {
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 20px;
+            box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06)
+        }
+
+        /* Features */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin-top: 22px
+        }
+
+        .feature {
+            padding: 14px;
+            border-radius: 12px;
+            background: linear-gradient(180deg, rgba(45, 156, 115, 0.04), transparent);
+            border: 1px solid rgba(45, 156, 115, 0.06)
+        }
+
+        .feature h3 {
+            margin: 0 0 6px
+        }
+
+        .feature p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 14px
+        }
+
+        /* About + Gallery */
+        .about {
+            display: grid;
+            grid-template-columns: 1fr 280px;
+            gap: 20px;
+            margin-top: 26px;
+            align-items: start
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px
+        }
+
+        .photo {
+            height: 120px;
+            background: #e6f5ed;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--muted)
+        }
+
+        /* Contact */
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 10px
+        }
+
+        input,
+        textarea,
+        select {
+            padding: 10px;
+            border-radius: 10px;
+            border: 1px solid #e6eef0;
+            font-size: 14px
+        }
+
+        button[type="submit"] {
+            background: var(--accent);
+            color: white;
+            padding: 12px;
+            border-radius: 10px;
+            border: 0;
+            font-weight: 700
+        }
+
+        footer {
+            margin-top: 36px;
+            padding: 18px 0;
+            color: var(--muted);
+            font-size: 13px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center
+        }
+
+        /* Responsive */
+        @media (max-width:920px) {
+            .hero {
+                grid-template-columns: 1fr;
+            }
+
+            .about {
+                grid-template-columns: 1fr;
+            }
+
+            .features {
+                grid-template-columns: 1fr 1fr
+            }
+        }
+
+        @media (max-width:520px) {
+            nav a {
+                display: none
+            }
+
+            .hero h1 {
+                font-size: 28px
+            }
+
+            .logo {
+                width: 48px;
+                height: 48px;
+                font-size: 18px
+            }
+
+            .features {
+                grid-template-columns: 1fr
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <div class="brand">
+                <div class="logo">N</div>
+                <div>
+                    <div style="font-weight:700">Nutralis</div>
+                    <div style="font-size:13px;color:var(--muted)">Alimentação com restrição</div>
+                </div>
+            </div>
+            <nav>
+                <a href="#sobre">Sobre</a>
+                <a href="#servicos">Serviços</a>
+                <a href="#contato" class="cta">Contato</a>
+            </nav>
+        </header>
+
+        <main>
+            <section class="hero">
+                <div>
+                    <h1>Alimentação segura e saborosa para quem tem restrições</h1>
+                    <p>Na Nutralis criamos cardápios, produtos e consultoria para dietas com alergias, intolerâncias e
+                        restrições religiosas ou médicas. Ingredientes selecionados, rótulos claros e produção
+                        transparente.</p>
+                    <div class="actions">
+                        <a class="cta" href="#contato">Solicitar orçamento</a>
+                        <a style="padding:10px 16px;border-radius:12px;background:transparent;border:1px solid rgba(15,23,42,0.06);text-decoration:none;color:var(--muted)"
+                            href="#servicos">Nossos serviços</a>
+                    </div>
+
+                    <div class="features" aria-hidden="false" style="margin-top:18px">
+                        <div class="feature">
+                            <h3>Sem glúten</h3>
+                            <p>Receitas testadas e certificados de fornecedores sem contaminação cruzada.</p>
+                        </div>
+                        <div class="feature">
+                            <h3>Sem lactose</h3>
+                            <p>Alternativas lácteas saborosas e equilibradas nutricionalmente.</p>
+                        </div>
+                        <div class="feature">
+                            <h3>Consultoria Nutricional</h3>
+                            <p>Planos personalizados com acompanhamento profissional.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <aside class="card">
+                    <h4 style="margin-top:0">Plano rápido</h4>
+                    <p style="color:var(--muted);font-size:14px">Preencha seus dados e nossa equipe entra em contato com
+                        uma proposta inicial.</p>
+                    <form id="quickForm" onsubmit="return false" style="margin-top:12px">
+                        <input id="nome" placeholder="Seu nome" required>
+                        <input id="email" type="email" placeholder="Melhor e-mail" required>
+                        <select id="restricao">
+                            <option value="">Tipo de restrição (ex: glúten, lactose, vegano)</option>
+                            <option>Sem glúten</option>
+                            <option>Sem lactose</option>
+                            <option>Vegano</option>
+                            <option>Low FODMAP</option>
+                            <option>Outra</option>
+                        </select>
+                        <button id="sendQuick" type="button">Enviar</button>
+                        <p id="quickMsg" style="font-size:13px;color:var(--muted);margin:8px 0 0"></p>
+                    </form>
+                </aside>
+            </section>
+
+            <section id="sobre" class="about">
+                <div class="card">
+                    <h3>Quem somos</h3>
+                    <p style="color:var(--muted)">A Nutralis nasceu com a missão de tornar a alimentação com restrição
+                        mais segura e prazerosa. Trabalhamos com nutricionistas, cozinheiros especializados e
+                        fornecedores auditados para garantir qualidade do ingrediente ao prato.</p>
+
+                    <h4 style="margin-top:16px">O que fazemos</h4>
+                    <ul style="color:var(--muted)">
+                        <li>Desenvolvimento de receitas e cardápios</li>
+                        <li>Produção e rotulagem para marcas</li>
+                        <li>Consultoria para escolas e restaurantes</li>
+                    </ul>
+                </div>
+                <div>
+                    <div class="gallery">
+                        <div class="photo">Foto 1</div>
+                        <div class="photo">Foto 2</div>
+                        <div class="photo">Foto 3</div>
+                        <div class="photo">Foto 4</div>
+                    </div>
+                    <div style="margin-top:10px;font-size:13px;color:var(--muted)">Substitua essas imagens pelos seus
+                        produtos ou fotos do preparo.</div>
+                </div>
+            </section>
+
+            <section id="servicos" style="margin-top:22px">
+                <h3>Nossos serviços</h3>
+                <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px">
+                    <div class="card">
+                        <h4>Produtos rotulados</h4>
+                        <p style="color:var(--muted);font-size:14px">Formulações livres de alérgenos, rotulagem e
+                            conformidade com a legislação.</p>
+                    </div>
+                    <div class="card">
+                        <h4>Planejamento de cardápios</h4>
+                        <p style="color:var(--muted);font-size:14px">Cardápios semanais para escolas, clínicas e
+                            empresas.</p>
+                    </div>
+                    <div class="card">
+                        <h4>Treinamento de equipe</h4>
+                        <p style="color:var(--muted);font-size:14px">Capacitação para manipulação segura e prevenção de
+                            contaminação cruzada.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="contato" style="margin-top:22px">
+                <h3>Contato</h3>
+                <div style="display:grid;grid-template-columns:1fr 360px;gap:18px;margin-top:12px">
+                    <div class="card">
+                        <form id="contactForm">
+                            <label for="cname">Nome</label>
+                            <input id="cname" required>
+
+                            <label for="cemail">E-mail</label>
+                            <input id="cemail" type="email" required>
+
+                            <label for="cmessage">Mensagem</label>
+                            <textarea id="cmessage" rows="4" required></textarea>
+
+                            <button type="submit">Enviar mensagem</button>
+                            <p id="formMsg" style="font-size:13px;color:var(--muted);margin-top:8px"></p>
+                        </form>
+                    </div>
+
+                    <aside class="card">
+                        <h4>Informações</h4>
+                        <p style="color:var(--muted);font-size:14px">E-mail: contato@nutralis.com.br<br>Telefone: (00) 0
+                            0000-0000</p>
+                        <div style="margin-top:10px;font-size:13px;color:var(--muted)">Atendimento: seg‑sex 9h–17h</div>
+                    </aside>
+                </div>
+            </section>
+
+        </main>
+
+        <footer>
+            <div>©️ <span id="ano"></span> Nutralis — Todos os direitos reservados</div>
+            <div style="color:var(--muted)">Feito com ♥️ para quem precisa de cuidado na alimentação</div>
+        </footer>
+    </div>
+
+    <script>
+        // Inserir ano atual
+        document.getElementById('ano').textContent = new Date().getFullYear();
+
+        // Quick form behavior (simulação)
+        document.getElementById('sendQuick').addEventListener('click', function () {
+            const nome = document.getElementById('nome').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const restr = document.getElementById('restricao').value;
+            const msg = document.getElementById('quickMsg');
+            if (!nome || !email) { msg.textContent = 'Preencha nome e e‑mail para prosseguir.'; return; }
+            msg.textContent = 'Obrigado, ' + nome.split(' ')[0] + '! Receberemos seu pedido e responderemos por e‑mail.';
+            // Aqui você integraria com sua API (fetch) para enviar os dados ao servidor.
+        });
+
+        // Contact form (validação simples)
+        document.getElementById('contactForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const nome = document.getElementById('cname').value.trim();
+            const email = document.getElementById('cemail').value.trim();
+            const message = document.getElementById('cmessage').value.trim();
+            const out = document.getElementById('formMsg');
+            if (!nome || !email || !message) { out.textContent = 'Por favor, preencha todos os campos.'; return; }
+            out.textContent = 'Mensagem enviada! Em breve nossa equipe entrará em contato.';
+            // Exemplo de integração com API (descomente e ajuste a URL):
+            /*
+            fetch('https://sua-api.com/contato', {
+              method: 'POST',
+              headers: {'Content-Type':'application/json'},
+              body: JSON.stringify({nome,email,message})
+            }).then(r=>r.json()).then(()=>{ out.textContent = 'Mensagem enviada!'; }).catch(()=>{ out.textContent = 'Erro ao enviar, tente novamente.' });
+            */
+            this.reset();
+        });
+
+        // Pequena melhoria de acessibilidade: foco visível por teclado
+        (function () {
+            const handleFirstTab = (e) => {
+                if (e.key === 'Tab') document.documentElement.classList.add('user-tabbing');
+            };
+            window.addEventListener('keydown', handleFirstTab);
+        })();
+    </script>
+</body>
+
+</html>
